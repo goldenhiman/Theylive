@@ -1,0 +1,17 @@
+.propaganda-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: black;
+  color: lightgrey;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1em;
+  opacity: 1;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+  cursor: pointer;
+}

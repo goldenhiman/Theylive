@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Propaganda Overlay Settings</title>
+    <style>
+      body {
+        font-family: "Segoe UI", Arial, sans-serif;
+        background: #181818;
+        color: #f1f1f1;
+        margin: 0;
+        padding: 20px 18px 18px 18px;
+        min-width: 270px;
+        min-height: 220px;
+        box-sizing: border-box;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 1.2em;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        color: #fff;
+      }
+      .input-group {
+        margin-bottom: 16px;
+      }
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 0.98em;
+        color: #bdbdbd;
+      }
+      input[type="text"] {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 6px;
+        border: 1px solid #333;
+        background: #232323;
+        color: #f1f1f1;
+        font-size: 1em;
+        margin-bottom: 2px;
+        box-sizing: border-box;
+        transition: border 0.2s;
+      }
+      input[type="text"]:focus {
+        border: 1.5px solid #4f8cff;
+        outline: none;
+      }
+      .switch-group {
+        display: flex;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+      .switch-label {
+        margin-right: 10px;
+        font-size: 1em;
+        color: #bdbdbd;
+      }
+      .switch {
+        position: relative;
+        display: inline-block;
+        width: 44px;
+        height: 24px;
+      }
+      .switch input {
+        opacity: 0;
+        width: 0;
+        height: 0;
+      }
+      .slider {
+        position: absolute;
+        cursor: pointer;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background-color: #444;
+        border-radius: 24px;
+        transition: background 0.2s;
+      }
+      .slider:before {
+        position: absolute;
+        content: "";
+        height: 18px;
+        width: 18px;
+        left: 3px;
+        bottom: 3px;
+        background-color: #fff;
+        border-radius: 50%;
+        transition: transform 0.2s;
+      }
+      input:checked + .slider {
+        background-color: #4f8cff;
+      }
+      input:checked + .slider:before {
+        transform: translateX(20px);
+      }
+      #save {
+        width: 100%;
+        padding: 10px 0;
+        background: linear-gradient(90deg, #4f8cff 0%, #1e90ff 100%);
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        font-size: 1.08em;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 8px;
+        transition: background 0.2s;
+      }
+      #save:hover {
+        background: linear-gradient(90deg, #1e90ff 0%, #4f8cff 100%);
+      }
+      .footer {
+        margin-top: 18px;
+        font-size: 0.92em;
+        color: #888;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>Propaganda Overlay</h2>
+    <div class="switch-group">
+      <span class="switch-label">Extension</span>
+      <label class="switch">
+        <input type="checkbox" id="toggleEnabled" />
+        <span class="slider"></span>
+      </label>
+    </div>
+    <div class="input-group">
+      <label for="inpKey">API Key</label>
+      <input id="inpKey" type="text" placeholder="Enter your API Key" />
+    </div>
+    <div class="input-group">
+      <label for="inpUrl">Provider URL (optional)</label>
+      <input
+        id="inpUrl"
+        type="text"
+        placeholder="https://api.groq.com/openai/v1/chat/completions"
+      />
+    </div>
+    <button id="save">Save Settings</button>
+    <div class="footer">Made with ❤️ for YouTube</div>
+    <script src="popup.js"></script>
+  </body>
+</html>
